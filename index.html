@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>THE LOST WORLD: PROJECT ZERO — POKI EDITION</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080808;color:#fff;font-family:system-ui,Arial,sans-serif}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#281014,#080808 68%);z-index:2}
+h1{font-size:clamp(22px,5vw,42px);letter-spacing:1px;margin:0 0 12px;color:#f5f5f5}
+p{max-width:560px;line-height:1.55;color:#c9c9c9}
+#status{color:#e5b8bd;font-size:14px}
+#game{display:none;position:fixed;inset:0;width:100%;height:100%;border:0;background:#080808}
+</style>
+</head>
+<body>
+<div id="loading">
+<h1>THE LOST WORLD: PROJECT ZERO</h1>
+<p>SP STUDIOS · POKI EDITION</p>
+<p id="status">Preparing the login-free browser build…</p>
+</div>
+<iframe id="game" title="THE LOST WORLD: PROJECT ZERO gameplay" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"></iframe>
+<script>
+(async function(){
+  const status=document.getElementById('status');
+  const frame=document.getElementById('game');
+  const source='https://raw.githubusercontent.com/spstudios1234/Lost-world-game-demo-free-/main/PROJECT_ZERO_ULTRA_GRAPHICS.html';
+  try{
+    const response=await fetch(source,{cache:'no-store'});
+    if(!response.ok)throw new Error('Game file could not be loaded ('+response.status+').');
+    let html=await response.text();
+    const authStart=html.indexOf('/* ===== Supabase login (email + password).');
+    const winterStart=html.indexOf('/* ===== Winter:',authStart);
+    if(authStart<0||winterStart<0)throw new Error('The source game format changed; the Poki build needs an update.');
+    const guestMode=`/* ===== POKI EDITION: automatic guest mode; local saves only ===== */
+(function(){
+ 'use strict';
+ window.lwAuthBoot=function(){
+  window.lwUser='player@local';
+  window.lwName='Guest';
+  if(typeof window.lwSetAccount==='function'){
+   window.lwSetAccount('player@local','Guest mode · Saves stay on this device.');
+  }
+ };
+})();`;
+    html=html.slice(0,authStart)+guestMode+'\n'+html.slice(winterStart);
+    html=html.replace('<title>The Lost World: Project Zero</title>','<title>THE LOST WORLD: PROJECT ZERO | POKI EDITION</title>');
+    html=html.replace('<head>','<head><base href="https://spstudios1234.github.io/Lost-world-game-demo-free-/">');
+    const style='<style id="poki-edition-ui">#lbMP,#pMP,#mpm,#mpchip,#mphud,#lbOut,#lout{display:none!important}</style>';
+    html=html.replace('</body>',style+'</body>');
+    const blob=new Blob([html],{type:'text/html'});
+    const blobUrl=URL.createObjectURL(blob);
+    frame.onload=function(){
+      document.getElementById('loading').style.display='none';
+      frame.style.display='block';
+    };
+    frame.src=blobUrl;
+  }catch(error){
+    status.textContent='Could not prepare the game: '+error.message+' Please refresh and try again.';
+    status.style.color='#ff9a9a';
+  }
+})();
+</script>
+</body>
+</html>
