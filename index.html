@@ -47,8 +47,9 @@ p{max-width:560px;line-height:1.55;color:#c9c9c9}
     html=html.slice(0,authStart)+guestMode+'\n'+html.slice(winterStart);
     html=html.replace('<title>The Lost World: Project Zero</title>','<title>THE LOST WORLD: PROJECT ZERO | POKI EDITION</title>');
     html=html.replace('<head>','<head><base href="https://spstudios1234.github.io/Lost-world-game-demo-free-/">');
-    const style='<style id="poki-edition-ui">#lbMP,#pMP,#mpm,#mpchip,#mphud,#lbOut,#lout{display:none!important}</style>';
-    html=html.replace('</body>',style+'</body>');
+    const style='<style id="poki-edition-ui">#lbMP,#pMP,#mpm,#mpchip,#mphud,#lbOut,#lout,#bSw{display:none!important}#bA,#bE,#bDr{font-size:0!important;width:54px!important;height:54px!important;min-width:54px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important}#bA:after{content:"⚔️";font-size:25px}#bE:after{content:"✋";font-size:24px}#bDr:after{content:"💧";font-size:24px}#bJ{font-size:0!important}#bJ:after{content:"⬆";font-size:29px;font-weight:900}#bDg{min-width:54px!important;height:54px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:13px!important}#bA,#bE,#bDr,#bJ,#bDg{touch-action:none;user-select:none;-webkit-user-select:none}</style>';
+    const landscape='<script>(function(){document.addEventListener("pointerdown",function(e){if(e.target&&e.target.closest&&e.target.closest("#go")){try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement){document.documentElement.requestFullscreen().then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){});}).catch(function(){});}else if(screen.orientation&&screen.orientation.lock){screen.orientation.lock("landscape").catch(function(){});}}catch(x){}}},{capture:true});})();<\\/script>';
+    html=html.replace('</body>',style+landscape+'</body>');
     const blob=new Blob([html],{type:'text/html'});
     const blobUrl=URL.createObjectURL(blob);
     frame.onload=function(){
